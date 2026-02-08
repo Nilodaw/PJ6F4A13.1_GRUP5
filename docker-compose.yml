@@ -1,0 +1,34 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: empresa_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: Empresa
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d
+    networks:
+      - empresanet
+
+  web:
+    build: .
+    container_name: empresa_web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./app:/var/www/html
+      - ./certs:/etc/apache2/certs
+    depends_on:
+      - db
+    networks:
+      - empresanet
+
+volumes:
+  dbdata:
+
+networks:
+  empresanet:

@@ -9,12 +9,19 @@ require_role('administrador');
   <title>Admin</title>
 </head>
 <body>
-  <div style="display:flex;justify-content:space-between">
-    <small>Administrador</small>
-    <small><?= h(current_username()) ?> |
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+  <small>Administrador</small>
+
+  <details>
+    <summary style="cursor:pointer;font-size:12px;">
+      <?= h(current_username()) ?>
+    </summary>
+    <div style="border:1px solid #ccc;padding:6px;">
       <a href="/logout.php">Logout</a>
-    </small>
-  </div>
+    </div>
+  </details>
+</div>
+
 
   <h2>Dashboard Administrador</h2>
 

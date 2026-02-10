@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <title>Catàleg de productes (Client)</title>
+</head>
+<body>
+  <h2>Catàleg de productes</h2>
+
+  <button id="btnReload">Recarregar</button>
+  <p><a href="/index.php">Tornar a l'inici</a></p>
+
+  <div id="status"></div>
+  <ul id="list"></ul>
+
+  <script>
+    async function loadProducts() {
+      const status = document.getElementById('status');
+      const list = document.getElementById('list');
+      status.textContent = 'Carregant...';
+      list.innerHTML = '';
+
+      try {
+        const res = await fetch('/api/productes.php', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        const data = await res.json();
+        status.textContent = 'Total: ' + data.length;
+
+        data.forEach(p => {
+          const li = document.createElement('li');
+          li.textContent = `${p.id} - ${p.nom} - ${p.preu}`;
+          list.appendChild(li);
+        });
+
+      } catch (e) {
+        status.textContent = 'Error carregant productes';
+      }
+    }
+
+    document.getElementById('btnReload').addEventListener('click', loadProducts);
+    loadProducts();
+  </script>
+</body>
+</html>

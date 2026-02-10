@@ -12,10 +12,18 @@ $id = trim($_GET['id'] ?? '');
 if ($id === '') {
     ?>
     <!doctype html><html lang="ca"><head><meta charset="utf-8"><title>Consultar producte</title></head><body>
-    <div style="display:flex;justify-content:space-between">
-      <small>Treballador</small>
-      <small><?= h(current_username()) ?> | <a href="/logout.php">Logout</a></small>
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+  <small>Treballador</small>
+
+  <details>
+    <summary style="cursor:pointer;font-size:12px;">
+      <?= h(current_username()) ?>
+    </summary>
+    <div style="border:1px solid #ccc;padding:6px;">
+      <a href="/logout.php">Logout</a>
     </div>
+  </details>
+</div>
     <h2>Consultar producte (PDF)</h2>
     <form method="get" action="/worker/producte_view.php">
       <label>ID producte (6 dígits): <input name="id" required></label>
